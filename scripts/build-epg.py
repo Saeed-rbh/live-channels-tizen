@@ -21,7 +21,7 @@ def soccer(title,categories):
 def run():
     catalog=json.loads((ROOT/'LiveChannels/catalog.js').read_text().split('=',1)[1].strip().rstrip(';'))
     now=int(dt.datetime.now(UTC).timestamp()*1000)
-    low,high=now-36*3600000,now+72*3600000
+    low,high=now-36*3600000,now+7*86400000
     cache=ROOT/'.cache/epg';cache.mkdir(parents=True,exist_ok=True)
     sources=json.loads((ROOT/'scripts/epg-sources.json').read_text())
     def fetch(source):

@@ -10,8 +10,15 @@ jobs:
           node-version: '20'
       - run: node --check LiveChannels/app.js
       - run: node --check LiveChannels/player.js
+      - run: node --check LiveChannels/experience-ui.js
+      - run: node --check tests/browser-regression.js
       - run: node tests/categories.cjs
       - run: node tests/football.cjs
+      - run: node tests/catalog.cjs
       - run: node tests/player.cjs
+      - run: node tests/experience.cjs
+      - run: node tests/motion.cjs
+      - run: node tests/performance.cjs
       - run: node tests/schedule.cjs
       - run: python3 tests/epg_test.py
+      - run: python3 tests/audit_test.py

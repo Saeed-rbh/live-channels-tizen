@@ -13,21 +13,24 @@
       var line = rawLine.trim();
       if (/^#EXTINF:/i.test(line)) {
         // The first comma outside quotes separates attributes from the display name.
-        var match = /^#EXTINF:((?:"[^"]*"|[^",])*)\s*,(.*)$/i.exec(line);
+        var match = /^#EXTINF:((?:"[^"]*"|[^",])*),(.*)$/i.exec(line);
         if (!match) {
           pending = null;
           return;
         }
         var group = /(?:^|\s)group-title="([^"]*)"/i.exec(match[1]);
         var logo = /(?:^|\s)tvg-logo="([^"]*)"/i.exec(match[1]);
+        var name = /(?:^|\s)tvg-name="([^"]*)"/i.exec(match[1]);
         pending = {
-          name: match[2].trim(),
+          name: match[2].trim() || (name ? name[1].trim() : ''),
           tvgId: ((/tvg-id="([^"]*)"/i.exec(match[1]) || [])[1] || ''),
           language: ((/tvg-language="([^"]*)"/i.exec(match[1]) || [])[1] || ''),
           group: group ? group[1].trim() : '',
           logo: logo && /^https:\/\//i.test(logo[1].trim()) ? logo[1].trim() : '',
           userAgent: ''
         };
+      } else if (pending && /^#EXTGRP:/i.test(line)) {
+        if (!pending.group) pending.group = line.slice(line.indexOf(':') + 1).trim();
       } else if (pending && /^#EXTVLCOPT:http-user-agent=/i.test(line)) {
         pending.userAgent = line.slice(line.indexOf('=') + 1).trim();
       } else if (pending && line && line.charAt(0) !== '#') {

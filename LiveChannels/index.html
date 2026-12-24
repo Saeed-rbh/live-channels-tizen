@@ -6,20 +6,31 @@
   <title>Live Channels</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="apple-glass.css">
   <script src="$WEBAPIS/webapis/webapis.js"></script>
   <script defer src="playlist.js"></script>
   <script defer src="vendor/hls.min.js"></script>
   <script defer src="player.js"></script>
   <script defer src="catalog.js"></script>
   <script defer src="schedule.js"></script>
+  <script defer src="channel-library.js"></script>
+  <script defer src="health.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="import-classification.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="experience-ui.js"></script>
 </head>
 <body>
   <main id="home">
     <header class="home-header">
-      <div class="home-brand"><img class="brand-logo" src="assets/logo.svg" alt=""><span>Live<span class="brand-light">Channels</span></span></div>
+      <div class="home-brand"><img class="brand-logo" src="assets/logo.svg?v=1.13.2" alt=""><span>Live<span class="brand-light">Channels</span></span></div>
+      <nav id="home-tools" aria-label="Library tools"><button data-feature="search" type="button">Search</button><button data-feature="football" type="button">Football</button><button data-feature="timeline" type="button">TV guide</button><button data-feature="settings" type="button">Settings</button></nav>
       <div class="home-time"><time id="clock"></time><span id="date"></span></div>
     </header>
+    <p id="temporary-session" role="status" hidden>TV storage is unavailable. Changes will last only until you close Live Channels.</p>
     <nav class="dashboard" aria-label="Start watching">
       <button class="dash-tile tile-live" data-home="org">
         <span class="tile-top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="28" rx="4"/><path d="M17 43h14M24 36v7m-5-27 11 6-11 6z"/></svg><span class="tile-pill">Persian + English</span></span>
@@ -27,7 +38,7 @@
       </button>
       <button class="dash-tile tile-world" data-home="free">
         <span class="tile-top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="9" ry="19"/><path d="M5 24h38M9 13h30M9 35h30"/></svg><span class="tile-pill">Persian</span></span>
-        <span class="tile-title">Persian</span><span class="tile-caption">News, entertainment & culture</span>
+        <span class="tile-title">Persian Hub</span><span class="tile-caption">News, entertainment & culture</span>
       </button>
       <button class="dash-tile tile-saved" data-home="favorites">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 5.8 12 13.2 2-9.5 9.3 2.2 13.2L24 35.2l-11.7 6.3 2.2-13.2L5 19l13.2-2z"/></svg>
@@ -39,19 +50,19 @@
       </button>
       <button class="dash-tile tile-sports" data-home="sports">
         <span class="tile-top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m24 14 10 7-4 12H18l-4-12zM24 5v9M43 20l-9 1M35 40l-5-7M13 40l5-7M5 20l9 1"/></svg><span class="tile-pill">Sport</span></span>
-        <span class="tile-title">Sport</span><span class="tile-caption">Football · Tennis · Motorsport · Combat sports</span>
+        <span class="tile-title">Sport Hub</span><span class="tile-caption">Football · Tennis · Motorsport · Combat sports</span>
       </button>
     </nav>
   </main>
   <main id="guide" hidden>
     <header class="masthead">
       <div class="brand">
-        <img class="brand-logo brand-mark" src="assets/logo.svg" alt="">
+        <img class="brand-logo brand-mark" src="assets/logo.svg?v=1.13.2" alt="">
         <div>
           <h1>Live Channels</h1>
         </div>
       </div>
-      <form id="search-form" role="search">
+      <form id="search-form" role="search" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         <input id="search" type="search" aria-label="Search channels in this category" placeholder="Search channels" autocomplete="off">
       </form>
@@ -59,13 +70,13 @@
         <button type="button" data-source="0" aria-pressed="true">All channels</button>
         <button type="button" data-source="1" aria-pressed="false">Persian</button>
         <button type="button" data-source="2" aria-pressed="false">English</button>
-        <button type="button" id="search-button">Search</button>
         <button type="button" id="reload">Reset view</button>
         <button type="button" id="home-button">Home</button>
       </nav>
     </header>
     <div class="workspace">
       <aside class="sidebar" aria-labelledby="browse-heading">
+        <button type="button" id="search-button" aria-haspopup="dialog">Search channels</button>
         <h2 id="browse-heading">Categories</h2>
         <ul id="categories"></ul>
       </aside>
@@ -76,6 +87,7 @@
             <p id="status" role="status"></p>
           </div>
 
+          <nav id="guide-tools" aria-label="Library tools"><button id="current-search" type="button" data-feature="search" hidden></button><button data-feature="football" type="button">Football</button><button data-feature="timeline" type="button">TV guide</button><button data-feature="settings" type="button">Settings</button></nav>
         </div>
         <div id="channel-scroll" role="region" aria-label="Scrollable channel results">
           <div id="loading" class="loading" aria-hidden="true" hidden>
@@ -92,6 +104,7 @@
           <h3 id="details-title" dir="auto"></h3>
           <p id="details-group" dir="auto"></p>
           <p id="active-source"></p>
+          <p id="details-health" class="health-detail"></p>
           <p id="playback-note"></p>
           <section id="channel-epg" aria-label="Programme schedule" aria-live="polite">
             <div class="epg-slot"><span class="epg-label">ON NOW</span><p id="epg-now" dir="auto"></p><time id="epg-now-time"></time><div id="epg-progress" role="progressbar" aria-label="Current programme progress" aria-valuemin="0" aria-valuemax="100"><span></span></div></div>
@@ -101,6 +114,7 @@
           <button type="button" id="schedule-button">Today's schedule</button>
           <button type="button" id="watch-channel"><span aria-hidden="true">▶</span> Watch now</button>
           <button type="button" id="favorite-channel">Add to favorites</button>
+          <button type="button" id="manage-channel">Channel options</button>
         </div>
       </aside>
     </div>
@@ -113,13 +127,20 @@
     <object id="av-surface" type="application/avplayer" aria-hidden="true" hidden></object>
     <video id="browser-video" playsinline hidden></video>
     <div id="player-controls">
-      <button type="button" id="back">‹ Channels</button>
       <span class="player-live">LIVE TV</span>
       <h2 id="now-playing" dir="auto"></h2>
       <p id="player-meta"></p>
+      <p id="player-programme"></p><p id="player-next"></p><p id="player-source"></p>
       <p id="play-status" role="status"></p>
-      <button type="button" id="toggle-player" aria-label="Pause or resume playback">Ⅱ Pause</button>
+      <div id="player-actions"><button type="button" id="toggle-player" aria-label="Pause or resume playback">Pause</button><button type="button" id="back">Channels</button><button id="player-prev-channel" type="button">Previous channel</button><button id="player-next-channel" type="button">Next channel</button><button id="player-favorite" type="button">Add to favorites</button><button id="player-retry" type="button">Retry</button><button id="player-backup" type="button">Try backup</button></div>
     </div>
   </section>
+  <section id="experience" role="dialog" aria-modal="true" aria-labelledby="feature-title" hidden>
+    <header class="feature-header"><div><p class="feature-eyebrow">LIVE CHANNELS</p><h2 id="feature-title"></h2></div><button id="feature-close" type="button">Close</button></header>
+    <p id="temporary-settings" role="status" hidden>Temporary session · Changes will be lost when the app closes.</p>
+    <p id="feature-message" class="feature-message" role="status" tabindex="-1"></p>
+    <div id="feature-content"></div>
+  </section>
+  <aside id="reminder-toast" aria-label="Programme reminder" aria-live="polite" hidden></aside>
 </body>
 </html>

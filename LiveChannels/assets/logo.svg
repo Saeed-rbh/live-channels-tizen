@@ -1,10 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="tile" x1="16" y1="6" x2="116" y2="128" gradientUnits="userSpaceOnUse"><stop stop-color="#25374D"/><stop offset="1" stop-color="#0D1727"/></linearGradient>
-    <linearGradient id="signal" x1="28" y1="29" x2="91" y2="106" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD0A1"/><stop offset=".52" stop-color="#F6A368"/><stop offset="1" stop-color="#E67350"/></linearGradient>
+    <linearGradient id="glass" x1="18" y1="4" x2="106" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D4C64"/><stop offset=".48" stop-color="#222E43"/><stop offset="1" stop-color="#131A2A"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="18" y1="2" x2="108" y2="126" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F8FF" stop-opacity=".65"/><stop offset=".4" stop-color="#DCEBFF" stop-opacity=".13"/><stop offset="1" stop-color="#B8CCED" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="translate(26 13) rotate(52) scale(120 103)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6E7FF" stop-opacity=".16"/><stop offset="1" stop-color="#D6E7FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="channel" x1="36" y1="31" x2="88" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F8FF"/><stop offset=".48" stop-color="#C9DFFF"/><stop offset="1" stop-color="#89B5F3"/>
+    </linearGradient>
+    <linearGradient id="play" x1="57" y1="45" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFF"/>
+    </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="32" fill="url(#tile)"/>
-  <path d="M85 31H49C36.85 31 27 40.85 27 53v22c0 12.15 9.85 22 22 22h36" stroke="url(#signal)" stroke-width="11" stroke-linecap="round"/>
-  <path d="M56 46.5c0-2.31 2.5-3.75 4.5-2.6l29 17.5a3 3 0 0 1 0 5.2l-29 17.5a3 3 0 0 1-4.5-2.6v-35Z" fill="#F4F8FD"/>
-  <circle cx="101" cy="31" r="6" fill="#6FE0CC"/>
+  <rect x="1" y="1" width="126" height="126" rx="31" fill="url(#glass)"/>
+  <rect x="1" y="1" width="126" height="126" rx="31" fill="url(#light)"/>
+  <rect x="1" y="1" width="126" height="126" rx="31" stroke="url(#rim)" stroke-width="1.5"/>
+  <path d="M84 22a46 46 0 1 0 0 84" stroke="#D7E6FF" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M84 34a35 35 0 1 0 0 60" stroke="#0C1526" stroke-opacity=".45" stroke-width="11" stroke-linecap="round" transform="translate(0 2)"/>
+  <path d="M84 34a35 35 0 1 0 0 60" stroke="url(#channel)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M57 47.5a3 3 0 0 1 4.5-2.6l25 16.5a3 3 0 0 1 0 5.2l-25 16.5a3 3 0 0 1-4.5-2.6v-33Z" fill="url(#play)"/>
 </svg>

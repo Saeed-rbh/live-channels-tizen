@@ -295,5 +295,16 @@ window.curatedChannels = [
     "userAgent": "",
     "sourceName": "Sports & Persian",
     "playbackNote": "Playback started successfully on Q82B — November 5, 2026."
+  },
+  {
+    "name": "beIN Sports 1",
+    "url": "https://cp11.adabmedia.com/hls2/bein1.m3u8",
+    "logo": "",
+    "group": "Sports;Football",
+    "language": "Arabic",
+    "requested": true,
+    "userAgent": "",
+    "sourceName": "Ayas public Farsi IPTV source",
+    "playbackNote": "720p H.264 picture with beIN Sports 1 branding decoded November 6, 2026; AAC audio present. Event relay may change; Samsung TV playback pending."
   }
 ];

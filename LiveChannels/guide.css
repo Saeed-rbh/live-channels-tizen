@@ -93,7 +93,7 @@
 #guide #schedule-button { margin-top: 1em; background: #283c51; color: #c8e2fb; padding: .65em; font-size: .76em; border-radius: .5em; }
 #guide #watch-channel { margin-top: .65em; }
 .football-programme::before { content: 'FOOTBALL'; display: inline-block; font-size: .65em; font-weight: bold; letter-spacing: .05em; color: #90e0cb; margin-right: .6em; }
-#day-guide { position: fixed; inset: 0; z-index: 20; background: #101924; color: #eef4fb; padding: 4vh 6vw; display: flex; flex-direction: column; }
+#day-guide { position: fixed; top:0; right:0; bottom:0; left:0; z-index: 20; background: #101924; color: #eef4fb; padding: 4vh 6vw; display: flex; flex-direction: column; }
 .day-header { display: flex; align-items: center; justify-content: space-between; gap: 2em; }
 #day-title { font-size: 1.6em; }
 #day-date { color: #96acc4; font-size: .8em; margin: .7em 0 1.2em; }
